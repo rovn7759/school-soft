@@ -116,13 +116,7 @@ Possible future improvements include:
 * [ ] Cloud database support
 * [ ] Cross-platform mobile support
 
----
 
-## 📸 Screenshots
-
-Screenshots can be added here in the future to demonstrate the application interface.
-
----
 
 ## 👨‍💻 Author
 
