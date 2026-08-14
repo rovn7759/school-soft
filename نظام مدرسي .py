@@ -6,7 +6,6 @@ from unittest import result
 from flet import *
 import sqlite3
 
-###########قواعد البيانات########
 conn = sqlite3.connect("studata.db",check_same_thread=False)
 cursor = conn.cursor()
 cursor.execute(""" CREATE TABLE IF NOT EXISTS  studentd (                                                            
@@ -25,9 +24,7 @@ cursor.execute(""" CREATE TABLE IF NOT EXISTS  studentd (
 
 )""")
 conn.commit()
-############بدايه تشغسل التطبيق ##########
 def school(page:Page):
-#اعدادات العرض للهاتف
     page.title= "Amr al_Hammadi"
     page.scroll="auto"
     page.window.top= 1
@@ -38,7 +35,6 @@ def school(page:Page):
     page.theme_mode=ThemeMode.LIGHT
 
    
-    #########تفعيل زر اضافه طالب جديد والعد يبدا من0 للمسجيلن#######
     tab_name = 'studentd'
     query = f'SELECT COUNT(*) FROM {tab_name}'
     cursor.execute(query)
@@ -48,7 +44,6 @@ def school(page:Page):
 
 
 
- ################داله قواعد البيانات#########
     def add(e):
         cursor.execute("INSERT INTO studentd (stdname,stdmail,stdphone,stdaddress,stdquran,stdislamic,stdarabic,stdmathmatic,stdenglish,stdscience) VALUES(?,?,?,?,?,?,?,?,?,?)",(sname.value,smail.value,sphone.value,saddress.value,quran.value,islamic.value,arabic.value,mathmatic.value,english.value,science.value))
         conn.commit()
@@ -64,7 +59,6 @@ def school(page:Page):
             result=[dict(zip(keys ,values))for values in users]
             for x in result:
 
-                ##########حساب المعدل####
                 q = x['stdquran']
                 i = x['stdislamic']
                 a = x['stdarabic']
@@ -123,13 +117,11 @@ def school(page:Page):
                 page.update()
 
 
-#########الحفول######
     sname = TextField(label='اسم الطالب',icon=icons.PERSON,rtl=True,height=30)
     smail = TextField(label='البريد الالكتروني',icon=icons.MAIL,rtl=True,height=30)
     sphone = TextField(label='رقم الهاتف',icon=icons.PHONE,rtl=True,height=30) 
     saddress = TextField(label='العنوان',icon=icons.LOCATION_CITY,rtl=True,height=30)
 
-#######علامات الطالب######
     marktext = Text("علامات الطالب-Marks Student",text_align='center',weight='bold')
 
     quran = TextField(label=" القران ",width=110,rtl=True,height=30)
@@ -140,7 +132,6 @@ def school(page:Page):
     science = TextField(label=" علوم",width=110,rtl=True,height=30)
 
 
-    ######################اضافه الازرار#######
 
     addbutten = ElevatedButton(
         "اضافه طالب جديد",
@@ -152,9 +143,7 @@ def school(page:Page):
         style=ButtonStyle(bgcolor='blue',color='black',padding=15),
         on_click=show
     )
-    #اضافه صوره للتطبيق 
     page.add(
-        #اعدادات السطور
         Row({
             Image(src="school.gif.JPG",width=360)
 
